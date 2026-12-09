@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onememory"
+version = "0.1.0"
+description = "One Memory, Every Coding Agent: a coding agent whose shared memory lives in Meko (ContextCon theme 01)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "zfamsz" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+onememory = "onememory.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["onememory*"]
