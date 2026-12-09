@@ -1,5 +1,0 @@
-[
-  "demo/tests/test_cart.py::test_total_empty_cart",
-  "demo/tests/test_cart.py::test_total_multiple_items",
-  "demo/tests/test_cart.py::test_total_single_item"
-]
