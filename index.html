@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneMemory — One Memory, Every Coding Agent</title>
+<meta name="description" content="A coding agent whose shared memory lives in Meko. Session 2 recalls the project standard without being told.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">OneMemory</p>
+  <h1>One memory.<br>Every coding agent.</h1>
+  <p class="lede">Coding agents forget. Every new session starts from zero and the
+  project rules have to be re-explained in the prompt. OneMemory stores what a
+  session learns in shared memory (Meko), so the next session recalls the
+  standard on its own — the prompt stays small, the memory does the work.</p>
+  <div class="cta">
+    <a class="btn primary" href="#try">Try it in 1 minute</a>
+    <a class="btn" href="#evidence">See the evidence</a>
+  </div>
+  <svg class="flow" viewBox="0 0 720 150" role="img"
+       aria-label="Flow: session 1 learns the standard, stores it in shared memory, session 2 recalls it without being told">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <g class="node"><rect x="10" y="40" width="170" height="70" rx="12"></rect>
+      <text x="95" y="70">Session 1 — learn</text><text class="sub" x="95" y="92">rules in the prompt</text></g>
+    <g class="node accent"><rect x="275" y="40" width="170" height="70" rx="12"></rect>
+      <text x="360" y="70">Shared memory</text><text class="sub" x="360" y="92">Meko datapack</text></g>
+    <g class="node"><rect x="540" y="40" width="170" height="70" rx="12"></rect>
+      <text x="625" y="70">Session 2 — recall</text><text class="sub" x="625" y="92">no rules in the prompt</text></g>
+    <path class="wire" d="M180 75 H268" marker-end="url(#arr)"></path>
+    <path class="wire" d="M445 75 H533" marker-end="url(#arr)"></path>
+    <circle class="pulse p1" r="5" cx="180" cy="75"></circle>
+    <circle class="pulse p2" r="5" cx="445" cy="75"></circle>
+  </svg>
+  <ol class="flow-steps" aria-label="Flow: session 1 learns, shared memory stores, session 2 recalls">
+    <li><strong>Session 1 — learn</strong><span>rules in the prompt</span></li>
+    <li><strong>Shared memory</strong><span>Meko datapack</span></li>
+    <li><strong>Session 2 — recall</strong><span>no rules in the prompt</span></li>
+  </ol>
+</header>
+
+<main>
+<section id="problem">
+  <h2>The problem</h2>
+  <p>Conventions, decisions and hard-learned rules live in one session's
+  context window. Close it, switch agent, switch machine — and the next
+  session guesses. Re-pasting the rules into every prompt burns tokens and
+  still drifts.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Recall.</strong> The agent searches shared memory for the task
+    before it plans.</li>
+    <li><strong>Plan.</strong> The prompt is base instructions plus recalled
+    memories only. In learn mode the 5 rules are taught; in recall mode they
+    are not.</li>
+    <li><strong>Act.</strong> The model returns file edits, the agent applies
+    them and runs the project's tests, retrying once on failure.</li>
+    <li><strong>Record.</strong> Decisions, the standard, the conversation and
+    token usage are stored back, so the next session inherits them.</li>
+    <li><strong>Report.</strong> A JSON report: memories recalled, decisions
+    recorded, token counts, test results.</li>
+  </ol>
+  <p>The demo task is identical in both sessions: add
+  <code>apply_discount(total_cents, code)</code> to a tiny shopping cart,
+  following a 5-rule standard (validate with <code>ValueError("cart: …")</code>,
+  integer cents only, a test per behavior, no <code>print()</code>, functions
+  under 20 lines). Session 2 was never told the rules.</p>
+</section>
+
+<section id="evidence">
+  <h2>Measured evidence</h2>
+  <p>From the recorded verification run
+  (<code>verify/verification-report.md</code>, 2026-12-09, overall PASS):</p>
+  <div class="stats">
+    <div class="stat"><span class="num">TRUE</span><span>recall hit in session 2, by memory id and by rule text</span></div>
+    <div class="stat"><span class="num">19/19</span><span>recalled memories matched the recorded standard set</span></div>
+    <div class="stat"><span class="num">6/6</span><span>checklist in both sessions: 5 rules + pytest</span></div>
+    <div class="stat"><span class="num">128 → 0</span><span>user-supplied prompt tokens, learn vs recall</span></div>
+  </div>
+  <p class="note">Total LLM tokens were 4,464 (learn) vs 4,907 (recall) on the
+  same endpoint — recall is not free, it moves the rules out of the user's
+  prompt. The provider inflates prompt-token counts server-side, so treat
+  totals as a same-endpoint comparison, not an absolute.</p>
+  <div class="gallery">
+    <figure>
+      <img src="assets/frames/frame-20.jpg" alt="Recorded demo frame: session 1 learn report with recalled memories" loading="lazy" width="960" height="540">
+      <figcaption>Recorded demo frame — session 1 (learn): rules given in the prompt, memories recorded.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/frames/frame-70.jpg" alt="Recorded demo frame from the two-session run" loading="lazy" width="960" height="540">
+      <figcaption>Recorded demo frame — the same task, second fresh project copy.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/frames/frame-130.jpg" alt="Recorded demo frame: knowledge search returning the project standard with rerank score 0.9996" loading="lazy" width="960" height="540">
+      <figcaption>Recorded demo frame — session 2 recalls the standard text from memory search (rerank 0.9996).</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/frames/frame-190.jpg" alt="Recorded demo frame near the end of the verification run" loading="lazy" width="960" height="540">
+      <figcaption>Recorded demo frame — checklist and test results close the run.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="try">
+  <h2>Try it</h2>
+  <h3>Fastest: offline demo, no keys (under a minute)</h3>
+  <p>A deterministic local simulation of the idea — learn, recall, and a
+  stale conflicting memory being rejected by version. It is
+  <strong>not live Meko and makes no LLM calls</strong>; it proves the memory
+  mechanics, not the hosted service.</p>
+  <div class="cmd"><code>python3 -m onememory.offline_demo</code>
+    <button type="button" data-copy="python3 -m onememory.offline_demo">Copy</button></div>
+  <div class="cmd"><code>python3 -m unittest discover -s tests -v</code>
+    <button type="button" data-copy="python3 -m unittest discover -s tests -v">Copy</button></div>
+
+  <h3>Full live demo (Meko + LLM keys)</h3>
+  <p>Needs Python 3.10+, <code>pytest</code>, a Meko API key
+  (<code>MEKO_API_KEY</code> or <code>MEKO_HELPER</code>) and an
+  OpenAI-compatible LLM key (<code>LLM_BASE_URL</code>, <code>LLM_API_KEY</code>,
+  <code>LLM_MODEL</code>). Keys come from the environment only.</p>
+  <div class="cmd"><code>bash scripts/run_demo.sh</code>
+    <button type="button" data-copy="bash scripts/run_demo.sh">Copy</button></div>
+  <div class="cmd"><code>python3 verify/verify.py</code>
+    <button type="button" data-copy="python3 verify/verify.py">Copy</button></div>
+</section>
+
+<section id="limits">
+  <h2>Honest limits</h2>
+  <ul>
+    <li>The live proof is one small task, two sessions, one agent. “Every
+    coding agent” is the design goal, not yet a measured claim across
+    different agents.</li>
+    <li>The offline demo is a local simulation with versioned conflict
+    handling. The live Meko path does not yet enforce that versioning —
+    conflict resolution there is still open work.</li>
+    <li>Recall quality depends on what was stored and how it is phrased;
+    a poisoned or wrong memory will be recalled just as faithfully.
+    Access control and secret filtering are the datapack owner's job.</li>
+    <li>Meko free quotas apply to the live demo (datapacks, conversations,
+    knowledge-base size).</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>OneMemory by zfamsz · MIT license · Built for ContextCon, theme 01:
+  “One Memory, Every Coding Agent”.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

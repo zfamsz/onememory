@@ -10,6 +10,4 @@ venv/
 /tmp/
 .verify-work/
 demo-output/
-verification-report.json
-verification-report.md
 session-report-*.json
