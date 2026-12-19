@@ -45,6 +45,51 @@
 </header>
 
 <main>
+<section class="scrolly" id="story" aria-label="Scroll story: how OneMemory carries a standard between sessions">
+  <div class="scrolly-visual" data-active="0" aria-hidden="true">
+    <div class="story-corners story-corners-top">
+      <div class="corner corner-status"><span>Status</span><strong id="corner-status">Fresh context</strong></div>
+      <div class="corner corner-feature"><span>Feature</span><strong id="corner-feature">Problem framing</strong></div>
+    </div>
+    <div class="story-board">
+      <svg class="memory-graph" viewBox="0 0 360 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="graph-edge edge-learn" d="M92 72 C160 58 205 92 270 132"></path>
+        <path class="graph-edge edge-recall" d="M270 168 C205 205 155 238 92 270"></path>
+        <path class="graph-edge edge-version" d="M270 132 C318 104 326 70 292 38"></path>
+        <circle class="graph-dot dot-a" cx="92" cy="72" r="7"></circle>
+        <circle class="graph-dot dot-b" cx="270" cy="150" r="10"></circle>
+        <circle class="graph-dot dot-c" cx="92" cy="270" r="7"></circle>
+        <circle class="graph-dot dot-d" cx="292" cy="38" r="5"></circle>
+        <g class="token-chart">
+          <rect class="bar bar-before" x="196" y="238" width="24" height="72" rx="5"></rect>
+          <rect class="bar bar-after" x="230" y="292" width="24" height="18" rx="5"></rect>
+          <path class="chart-axis" d="M186 312 H266"></path>
+        </g>
+      </svg>
+      <div class="story-node node-session1"><span>Session 1</span><strong>Learn</strong><small>5 rules taught</small></div>
+      <div class="story-link link-in"></div>
+      <div class="story-node node-memory"><span>Shared memory</span><strong>Meko</strong><small>standard stored</small></div>
+      <div class="story-link link-out"></div>
+      <div class="story-node node-session2"><span>Session 2</span><strong>Recall</strong><small>rules not re-taught</small></div>
+      <div class="story-badge badge-conflict">stale v1 rejected · v2 kept</div>
+      <div class="story-badge badge-proof">19/19 · 6/6 · 128 → 0</div>
+    </div>
+    <div class="story-corners story-corners-bottom">
+      <div class="corner corner-note"><span>What changes</span><strong id="corner-note">No standard is loaded yet.</strong></div>
+      <div class="corner corner-metric"><span>Signal</span><strong id="corner-metric">128 prompt tokens</strong></div>
+    </div>
+    <div class="story-progress"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="scrolly-steps">
+    <article class="scrolly-step" data-step="0"><p class="step-kicker">01 · Problem</p><h2>A new session starts blank</h2><p>The rules were clear yesterday. Today the agent has a fresh context window, so the project standard has to be pasted again — or guessed.</p></article>
+    <article class="scrolly-step" data-step="1"><p class="step-kicker">02 · Learn</p><h2>Session 1 is taught once</h2><p>The first session receives the 5-rule cart standard in its prompt and applies it to the discount task.</p></article>
+    <article class="scrolly-step" data-step="2"><p class="step-kicker">03 · Store</p><h2>The standard leaves the prompt</h2><p>Decisions, the standard, the conversation and token usage are recorded in shared Meko memory for the next session to inherit.</p></article>
+    <article class="scrolly-step" data-step="3"><p class="step-kicker">04 · Recall</p><h2>Session 2 is not re-taught</h2><p>A fresh project copy gets the same task with no rules in the prompt. The agent searches memory first, recalls the standard, then plans.</p></article>
+    <article class="scrolly-step" data-step="4"><p class="step-kicker">05 · Conflict</p><h2>Newer memory wins</h2><p>In the offline demo, a stale v1 write is rejected while v2 stays current and the earlier version remains in history.</p></article>
+    <article class="scrolly-step" data-step="5"><p class="step-kicker">06 · Evidence</p><h2>The recall was measured</h2><p>Recall hit TRUE, 19/19 memories matched, checklist 6/6 in both sessions, and user-supplied prompt tokens fell from 128 to 0.</p></article>
+  </div>
+</section>
+
 <section id="problem">
   <h2>The problem</h2>
   <p>Conventions, decisions and hard-learned rules live in one session's
