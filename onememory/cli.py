@@ -82,12 +82,22 @@ def cmd_run(args):
     return 0 if not report["errors"] else 1
 
 
+def cmd_offline_demo(args):
+    from .offline_demo import main as offline_main
+
+    return offline_main()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="onememory",
         description="OneMemory: a coding agent whose shared memory lives in Meko.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    offline = sub.add_parser(
+        "offline-demo",
+        help="deterministic offline demo: no keys, no network, not live Meko")
+    offline.set_defaults(func=cmd_offline_demo)
     run = sub.add_parser("run", help="run one agent session")
     run.add_argument("--task", default=None, help="task text")
     run.add_argument("--task-file", default=None, help="file holding the task text")
