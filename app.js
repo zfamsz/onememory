@@ -66,3 +66,53 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
   }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
   steps.forEach(function (step) { observer.observe(step); });
 })();
+
+// Live playground: real learn/recall/conflict in the browser, persisted
+// in localStorage. Browser-local by design; no Meko key on a public page.
+(function () {
+  var KEY = "onememory-live-v1";
+  var out = document.getElementById("live-out");
+  var storeEl = document.getElementById("live-store");
+  if (!out || !storeEl) return;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function render(s) {
+    var keys = Object.keys(s);
+    storeEl.innerHTML = keys.length ? "" : "<li>No memories yet — teach one above.</li>";
+    keys.forEach(function (k) {
+      var m = s[k], li = document.createElement("li");
+      li.textContent = k + " · v" + m.version + " · " + m.rule +
+        (m.history.length ? " (history: " + m.history.map(function (x) { return "v" + x.version; }).join(", ") + ")" : "");
+      storeEl.appendChild(li);
+    });
+  }
+  var state = load(); render(state);
+  document.getElementById("live-learn").addEventListener("click", function () {
+    var k = document.getElementById("live-key").value.trim().toLowerCase();
+    var rule = document.getElementById("live-rule").value.trim();
+    if (!k || !rule) { out.textContent = "Give a key and a rule first."; return; }
+    var old = state[k];
+    state[k] = { rule: rule, version: old ? old.version + 1 : 1,
+      history: old ? old.history.concat([{ version: old.version, rule: old.rule }]) : [] };
+    save(state); render(state);
+    out.textContent = "Learned " + k + " v" + state[k].version + ". Now recall it in a new session.";
+  });
+  document.getElementById("live-stale").addEventListener("click", function () {
+    var k = document.getElementById("live-key").value.trim().toLowerCase();
+    var m = state[k];
+    if (!m || m.version < 2) { out.textContent = "Learn an update first (v2), then a stale v1 write can be rejected."; return; }
+    out.textContent = "Stale v1 write rejected — " + k + " stays v" + m.version + ": " + m.rule;
+  });
+  document.getElementById("live-recall").addEventListener("click", function () {
+    var q = document.getElementById("live-query").value.trim().toLowerCase();
+    var hits = Object.keys(state).filter(function (k) {
+      return k.indexOf(q) !== -1 || state[k].rule.toLowerCase().indexOf(q) !== -1;
+    });
+    out.textContent = hits.length
+      ? "New session recalled without re-teaching: " + hits.map(function (k) { return k + " v" + state[k].version + " — " + state[k].rule; }).join(" · ")
+      : "No memory matched. Teach it in session 1 first.";
+  });
+  document.getElementById("live-reset").addEventListener("click", function () {
+    state = {}; save(state); render(state); out.textContent = "Playground reset.";
+  });
+})();

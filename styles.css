@@ -115,3 +115,13 @@ footer{color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
 @media (max-width:760px){.scrolly-step{min-height:100vh;justify-content:flex-start;padding-top:392px}}
 .badge-proof{bottom:58px}
 @media (max-width:760px){.badge-proof{bottom:42px}}
+
+/* Live playground */
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.live-card{border:1px solid var(--line);border-radius:14px;padding:16px}
+.live-card label{display:block;margin:10px 0;font-size:.9rem}
+.live-card input{display:block;width:100%;margin-top:4px;padding:10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:inherit;box-sizing:border-box}
+.live-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.live-actions button{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+#live-out{line-height:1.6}
+@media (max-width:760px){.live-grid{grid-template-columns:1fr}}
