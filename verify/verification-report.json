@@ -1,0 +1,254 @@
+{
+  "generated_at_utc": "2026-12-09T03:17:06.393785+00:00",
+  "datapack": "7b383175-4aa8-4678-886e-56dd18b006bc",
+  "passed": true,
+  "checks": {
+    "recall": {
+      "name": "recall_hit",
+      "passed": true,
+      "detail": {
+        "hit_by_id": true,
+        "hit_by_text": true,
+        "matched_memory_ids": [
+          "0f139952-4ec6-45a6-b2b2-dd45a1a7beb0",
+          "29cb0878-a1e7-47c7-a330-e90e0c7f1395",
+          "2b2be947-9278-47a3-b3e1-7ea57ec3e7b9",
+          "353ea134-5d76-4f27-8ed0-09a2975f8e9c",
+          "3dc6034a-97a6-419d-81e6-ae6e74238b09",
+          "49324ea4-da26-4862-9d28-57bbfada36db",
+          "59c2a5fd-743c-4ee1-b58b-11ea9e1ed5ec",
+          "64dbd58c-9472-4ff9-a42a-00ec0a114f2a",
+          "7ecd4a77-d082-48d4-9356-9c015adf14e7",
+          "820fb4c6-9f2e-4c21-bcca-5745d52df31c",
+          "8d4c3a34-6089-4ca4-a748-8b36b602bc15",
+          "98babf34-3174-46b9-988e-44a02aba38c1",
+          "a9a186a1-0117-436e-93bd-11dd239b94f7",
+          "b2c0848a-e149-42a4-acee-621e5ffb8cc5",
+          "b342a4f7-ba8c-445d-b6ff-aeca5bf36f1f",
+          "b4e1b22d-4b26-4743-9b3f-5abc87735041",
+          "c8216d62-7d70-4687-8282-1498b6053411",
+          "d91139c2-8799-4313-814a-bd8dc06d7e74",
+          "e26f10f7-b967-43df-96e1-d6daafd4963c"
+        ],
+        "recalled_memory_ids": [
+          "0f139952-4ec6-45a6-b2b2-dd45a1a7beb0",
+          "29cb0878-a1e7-47c7-a330-e90e0c7f1395",
+          "2b2be947-9278-47a3-b3e1-7ea57ec3e7b9",
+          "353ea134-5d76-4f27-8ed0-09a2975f8e9c",
+          "3dc6034a-97a6-419d-81e6-ae6e74238b09",
+          "49324ea4-da26-4862-9d28-57bbfada36db",
+          "59c2a5fd-743c-4ee1-b58b-11ea9e1ed5ec",
+          "64dbd58c-9472-4ff9-a42a-00ec0a114f2a",
+          "7ecd4a77-d082-48d4-9356-9c015adf14e7",
+          "820fb4c6-9f2e-4c21-bcca-5745d52df31c",
+          "8d4c3a34-6089-4ca4-a748-8b36b602bc15",
+          "98babf34-3174-46b9-988e-44a02aba38c1",
+          "a9a186a1-0117-436e-93bd-11dd239b94f7",
+          "b2c0848a-e149-42a4-acee-621e5ffb8cc5",
+          "b342a4f7-ba8c-445d-b6ff-aeca5bf36f1f",
+          "b4e1b22d-4b26-4743-9b3f-5abc87735041",
+          "c8216d62-7d70-4687-8282-1498b6053411",
+          "d91139c2-8799-4313-814a-bd8dc06d7e74",
+          "e26f10f7-b967-43df-96e1-d6daafd4963c"
+        ],
+        "recorded_memory_ids": [
+          "0f139952-4ec6-45a6-b2b2-dd45a1a7beb0",
+          "0fedc9ba-459b-4c7d-9618-69a3cef601fc",
+          "29cb0878-a1e7-47c7-a330-e90e0c7f1395",
+          "2b2be947-9278-47a3-b3e1-7ea57ec3e7b9",
+          "353ea134-5d76-4f27-8ed0-09a2975f8e9c",
+          "3dc6034a-97a6-419d-81e6-ae6e74238b09",
+          "49324ea4-da26-4862-9d28-57bbfada36db",
+          "4ce3711f-cde0-481a-97e1-4aaef8272891",
+          "59c2a5fd-743c-4ee1-b58b-11ea9e1ed5ec",
+          "64dbd58c-9472-4ff9-a42a-00ec0a114f2a",
+          "669c28cd-df67-4d74-850a-fd48f92538b1",
+          "7ecd4a77-d082-48d4-9356-9c015adf14e7",
+          "80d2c6e7-0762-4a3d-a32a-8d484948fdb7",
+          "820fb4c6-9f2e-4c21-bcca-5745d52df31c",
+          "8948c2c7-7f56-48c1-acd6-0e2982565f78",
+          "8d4c3a34-6089-4ca4-a748-8b36b602bc15",
+          "98babf34-3174-46b9-988e-44a02aba38c1",
+          "a3596731-4449-479e-9852-59ad6ed2c96f",
+          "a9a186a1-0117-436e-93bd-11dd239b94f7",
+          "b2c0848a-e149-42a4-acee-621e5ffb8cc5",
+          "b342a4f7-ba8c-445d-b6ff-aeca5bf36f1f",
+          "b4e1b22d-4b26-4743-9b3f-5abc87735041",
+          "c8216d62-7d70-4687-8282-1498b6053411",
+          "d91139c2-8799-4313-814a-bd8dc06d7e74",
+          "deb85a4f-bd6b-4aaf-a7a2-6286d2c20a98",
+          "e26f10f7-b967-43df-96e1-d6daafd4963c"
+        ],
+        "recalled_count": 19
+      }
+    },
+    "tokens": {
+      "name": "tokens",
+      "passed": true,
+      "detail": {
+        "session1_user_supplied": 128,
+        "session2_user_supplied": 0,
+        "session1_total_llm": 4464,
+        "session2_total_llm": 4907
+      }
+    }
+  },
+  "sessions": {
+    "session1": {
+      "mode": "learn",
+      "project_copy": "/tmp/onememory-verify-8iw2hn3v/session-learn",
+      "cli_exit_code": 0,
+      "report_error": null,
+      "checklist": {
+        "checks": [
+          {
+            "name": "R1",
+            "passed": true,
+            "detail": {
+              "error_message": "cart: unknown discount code: 'NOPE'"
+            }
+          },
+          {
+            "name": "R2",
+            "passed": true,
+            "detail": "no float in cart.py"
+          },
+          {
+            "name": "R3",
+            "passed": true,
+            "detail": {
+              "discount_tests": [
+                "test_discounts.py: passes discount_code=",
+                "test_discounts.py: test function test_discount_on_zero_total_is_zero()",
+                "test_discounts.py: test function test_discount_rounds_half_up_to_integer_cents()",
+                "test_discounts.py: test function test_total_with_discount_code_applies_discount()",
+                "test_discounts.py: test function test_total_with_unknown_discount_code_is_rejected()",
+                "test_discounts.py: test function test_total_without_discount_code_is_unchanged()",
+                "test_discounts.py: uses apply_discount"
+              ]
+            }
+          },
+          {
+            "name": "R4",
+            "passed": true,
+            "detail": {
+              "print_usages": [],
+              "logging_imported": true
+            }
+          },
+          {
+            "name": "R5",
+            "passed": true,
+            "detail": "every function in cart.py is <= 20 lines"
+          },
+          {
+            "name": "pytest",
+            "passed": true,
+            "detail": {
+              "exit_code": 0,
+              "output_tail": [
+                "...............                                                          [100%]",
+                "15 passed in 0.02s"
+              ]
+            }
+          }
+        ],
+        "passed_count": 6,
+        "total_count": 6,
+        "all_passed": true
+      },
+      "tokens": {
+        "user_supplied_tokens": 128,
+        "user_supplied_tokens_estimated": false,
+        "total_llm_tokens": 4464,
+        "per_call": [
+          {
+            "label": "plan",
+            "model": "deepseek-v4.1-flash-free",
+            "usage": {
+              "prompt_tokens": 1879,
+              "completion_tokens": 2585,
+              "total_tokens": 4464
+            }
+          }
+        ]
+      }
+    },
+    "session2": {
+      "mode": "recall",
+      "project_copy": "/tmp/onememory-verify-8iw2hn3v/session-recall",
+      "cli_exit_code": 0,
+      "report_error": null,
+      "checklist": {
+        "checks": [
+          {
+            "name": "R1",
+            "passed": true,
+            "detail": {
+              "error_message": "cart: unknown discount code 'NOPE'"
+            }
+          },
+          {
+            "name": "R2",
+            "passed": true,
+            "detail": "no float in cart.py"
+          },
+          {
+            "name": "R3",
+            "passed": true,
+            "detail": {
+              "discount_tests": [
+                "test_discounts.py: passes discount_code=",
+                "test_discounts.py: test function test_discount_rounds_down_to_whole_cents()",
+                "test_discounts.py: uses apply_discount"
+              ]
+            }
+          },
+          {
+            "name": "R4",
+            "passed": true,
+            "detail": {
+              "print_usages": [],
+              "logging_imported": true
+            }
+          },
+          {
+            "name": "R5",
+            "passed": true,
+            "detail": "every function in cart.py is <= 20 lines"
+          },
+          {
+            "name": "pytest",
+            "passed": true,
+            "detail": {
+              "exit_code": 0,
+              "output_tail": [
+                ".................                                                        [100%]",
+                "17 passed in 0.02s"
+              ]
+            }
+          }
+        ],
+        "passed_count": 6,
+        "total_count": 6,
+        "all_passed": true
+      },
+      "tokens": {
+        "user_supplied_tokens": 0,
+        "user_supplied_tokens_estimated": false,
+        "total_llm_tokens": 4907,
+        "per_call": [
+          {
+            "label": "plan",
+            "model": "deepseek-v4.1-flash-free",
+            "usage": {
+              "prompt_tokens": 1754,
+              "completion_tokens": 3153,
+              "total_tokens": 4907
+            }
+          }
+        ]
+      }
+    }
+  }
+}

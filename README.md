@@ -6,6 +6,31 @@ project standard from Meko and follows it without being told.
 
 Built for ContextCon, theme 01: *"One Memory, Every Coding Agent"*.
 
+## Fastest demo — offline, no keys, under a minute
+
+```bash
+python3 -m onememory.offline_demo
+python3 -m unittest discover -s tests -v
+```
+
+A deterministic local simulation: session 1 learns the 5-rule standard,
+session 2 recalls it without being re-taught, a newer rule version
+supersedes the old one, and a stale conflicting write is rejected and
+recorded. **This is not live Meko and makes no LLM or network calls** —
+it proves the memory mechanics. The live proof is below.
+
+## Judge paths
+
+- **1 minute:** run the offline demo above; open `index.html` for the
+  one-story landing page with the measured evidence.
+- **5 minutes:** read [JUDGES.md](JUDGES.md) and
+  `verify/verification-report.md` (recall TRUE, 19/19 memories matched,
+  checklist 6/6 in both sessions, user prompt tokens 128 → 0).
+- **15 minutes:** read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
+  [docs/MEKO_USAGE.md](docs/MEKO_USAGE.md), then run the live demo with
+  your own Meko + LLM keys (`bash scripts/run_demo.sh`,
+  `python3 verify/verify.py`).
+
 ## The idea
 
 Coding agents forget. Every new session starts from zero: the project
@@ -101,13 +126,18 @@ Every Meko tool used, and why: [docs/MEKO_USAGE.md](docs/MEKO_USAGE.md).
 
 ```
 onememory/
-  README.md  LICENSE  .gitignore  pyproject.toml
+  README.md  JUDGES.md  LICENSE  .gitignore  pyproject.toml
+  index.html  styles.css  app.js   # one-story landing page (static)
+  assets/frames/        # captioned frames from the recorded demo video
+  tests/                # offline tests, no keys (unittest)
+  .github/workflows/ci.yml, .github/dependabot.yml
   onememory/            # the agent package
     meko.py             # Meko MCP client (direct HTTP + helper modes)
     llm.py              # OpenAI-compatible chat client (direct + LLM_COMMAND)
     tools.py            # file tools scoped to a project dir
     agent.py            # agent loop: recall -> plan -> act -> record -> report
-    cli.py              # python3 -m onememory.cli run ...
+    offline_demo.py     # deterministic offline demo, no keys/network
+    cli.py              # python3 -m onememory.cli run ... | offline-demo
   demo/                 # the demo project (stays pristine; sessions use copies)
     shopcart/cart.py    # total() exists, no discount yet
     shopcart/__init__.py
