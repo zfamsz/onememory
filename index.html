@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneMemory — One Memory, Every Coding Agent</title>
 <meta name="description" content="A coding agent whose shared memory lives in Meko. Session 2 recalls the project standard without being told.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261219-live">
 </head>
 <body>
 <header class="hero">
@@ -154,6 +154,37 @@
   </div>
 </section>
 
+<section id="live">
+  <h2>Live playground — teach it, then make it recall</h2>
+  <p>This runs for real in your browser and persists in local storage:
+  teach a rule in session 1, start a fresh session, and recall it without
+  re-teaching. Newer versions win; a stale write is rejected and kept in
+  history. It is browser-local memory, not the shared Meko cloud — the
+  Meko key stays secret and is never shipped to a public page.</p>
+  <div class="live-grid">
+    <div class="live-card">
+      <h3>Session 1 — learn</h3>
+      <label>Rule key <input id="live-key" value="money" maxlength="40"></label>
+      <label>Rule <input id="live-rule" value="Money is integer cents only" maxlength="160"></label>
+      <div class="live-actions">
+        <button type="button" id="live-learn">Learn / update (new version)</button>
+        <button type="button" id="live-stale">Try stale v1 write</button>
+      </div>
+    </div>
+    <div class="live-card">
+      <h3>Session 2 — recall</h3>
+      <label>Ask memory <input id="live-query" value="money" maxlength="80"></label>
+      <div class="live-actions">
+        <button type="button" id="live-recall">New session: recall</button>
+        <button type="button" id="live-reset">Reset playground</button>
+      </div>
+      <p id="live-out" role="status">Nothing recalled yet.</p>
+    </div>
+  </div>
+  <h3>Stored memory</h3>
+  <ul id="live-store"></ul>
+</section>
+
 <section id="try">
   <h2>Try it</h2>
   <h3>Fastest: offline demo, no keys (under a minute)</h3>
@@ -199,6 +230,6 @@
   <p>OneMemory by zfamsz · MIT license · Built for ContextCon, theme 01:
   “One Memory, Every Coding Agent”.</p>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=20261219-live"></script>
 </body>
 </html>
